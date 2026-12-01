@@ -159,7 +159,7 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
                 private void registerTapeMeasureRecipe() {
                     shaped(RecipeCategory.TOOLS, ModItems.TAPE_MEASURE.get())
                             .define('I', Items.IRON_INGOT)
-                            .define('Y', Items.YELLOW_DYE)
+                            .define('Y', Items.DYE.yellow())
                             .define('P', Items.PAPER)
                             .pattern(" I ")
                             .pattern("IYI")
