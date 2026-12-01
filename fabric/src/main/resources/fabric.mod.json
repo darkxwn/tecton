@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_author}"
+  ],
+  "contact": {
+    "homepage": "${mod_homepage}",
+    "sources": "${mod_sources}",
+    "issues": "${mod_issues}"
+  },
+  "license": "${mod_license}",
+  "icon": "assets/tecton/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.darkxwn.tecton.TectonFabric"
+    ],
+    "client": [
+      "io.github.darkxwn.tecton.TectonFabricClient"
+    ],
+    "fabric-datagen": [
+      "io.github.darkxwn.tecton.TectonDataGenerator"
+    ],
+    "jei_mod_plugin": [
+      "io.github.darkxwn.tecton.compat.jei.TectonJeiPlugin"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}"
+  },
+  "suggests": {
+    "jei": ">=31.0.0",
+    "trinkets": ">=4.2.0"
+  }
+}

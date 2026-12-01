@@ -1,0 +1,45 @@
+{
+  "itemGroup.tecton.main": "Tecton",
+
+  "item.tecton.copper_trowel": "Медный мастерок",
+  "item.tecton.iron_trowel": "Железный мастерок",
+  "item.tecton.golden_trowel": "Золотой мастерок",
+  "item.tecton.diamond_trowel": "Алмазный мастерок",
+  "item.tecton.netherite_trowel": "Незеритовый мастерок",
+
+  "item.tecton.copper_spatula": "Медный шпатель",
+  "item.tecton.iron_spatula": "Железный шпатель",
+  "item.tecton.golden_spatula": "Золотой шпатель",
+  "item.tecton.diamond_spatula": "Алмазный шпатель",
+  "item.tecton.netherite_spatula": "Незеритовый шпатель",
+
+  "item.tecton.tape_measure": "Рулетка",
+  "item.tecton.magnet": "Магнит",
+
+  "item.tecton.trowel.desc": "Ставит случайный блок из хотбара.",
+  "item.tecton.spatula.desc": "Заменяет блок на блок из левой руки, выбивая исходный блок целиком.",
+  "item.tecton.tape_measure.desc": "ПКМ по блокам — задать точки (по воздуху — сброс). Shift + ПКМ — сменить режим.",
+  "item.tecton.magnet.desc": "Притягивает предметы в радиусе 6 блоков. Пауза при приседании. Shift + ПКМ — вкл/выкл.",
+
+  "tooltip.tecton.mode": "Режим: %s",
+  "tooltip.tecton.tape_measure.mode.distance": "Дистанция",
+  "tooltip.tecton.tape_measure.mode.midpoint": "Середина",
+  "tooltip.tecton.magnet.state.on": "Включён",
+  "tooltip.tecton.magnet.state.off": "Выключен",
+
+  "message.tecton.spatula.tier_too_low": "Недостаточный уровень шпателя для этого блока",
+  "message.tecton.tape_measure.point_a": "Точка A: %s, %s, %s",
+  "message.tecton.tape_measure.too_far": "Превышено ограничение в %s блоков",
+  "message.tecton.tape_measure.cleared": "Точки сброшены",
+  "message.tecton.tape_measure.mode_changed": "Режим: %s",
+  "message.tecton.tape_measure.distance_result": "Размер: %s × %s × %s | Дистанция: %s",
+  "message.tecton.tape_measure.midpoint_single": "Середина: %s, %s, %s",
+  "message.tecton.tape_measure.midpoint_double": "Середина (2 блока): %s, %s, %s и %s, %s, %s",
+  "message.tecton.tape_measure.midpoint_area": "Область середины: %s, %s, %s .. %s, %s, %s",
+  "message.tecton.magnet.toggled": "Магнит: %s",
+
+  "jei.tecton.trowel.info": "Строительный мастерок ставит случайный блок из хотбара (слоты 1–9), упрощая создание текстурированных стен и дорожек в выживании. Зачаровывается на Прочность и Починку.",
+  "jei.tecton.spatula.info": "Держите шпатель в основной руке, а заменяющий блок — в левой. ПКМ заменяет блок в мире и выбивает исходный блок целиком (с учётом уровня инструмента). Зачаровывается на Прочность и Починку.",
+  "jei.tecton.tape_measure.info": "ПКМ по двум блокам (до 128 блоков) показывает габариты, дистанцию или подсвечивает середину (1 блок для нечётной длины, 2 — для чётной). ПКМ по воздуху сбрасывает точки, Shift + ПКМ меняет режим.",
+  "jei.tecton.magnet.info": "Shift + ПКМ включает или выключает магнит. Когда включён в инвентаре или в слоте пояса Trinkets (legs/belt), притягивает предметы в радиусе 6 блоков (на паузе при зажатом Shift)."
+}

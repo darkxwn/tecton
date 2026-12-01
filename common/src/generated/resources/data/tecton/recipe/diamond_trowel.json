@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "trowel",
+  "key": {
+    "M": "minecraft:diamond",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "S  ",
+    " MM"
+  ],
+  "result": {
+    "id": "tecton:diamond_trowel"
+  }
+}

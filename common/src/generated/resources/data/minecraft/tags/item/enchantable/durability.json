@@ -1,0 +1,14 @@
+{
+  "values": [
+    "tecton:copper_trowel",
+    "tecton:iron_trowel",
+    "tecton:golden_trowel",
+    "tecton:diamond_trowel",
+    "tecton:netherite_trowel",
+    "tecton:copper_spatula",
+    "tecton:iron_spatula",
+    "tecton:golden_spatula",
+    "tecton:diamond_spatula",
+    "tecton:netherite_spatula"
+  ]
+}

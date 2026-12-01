@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "tape_measure",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:paper",
+    "Y": "minecraft:yellow_dye"
+  },
+  "pattern": [
+    " I ",
+    "IYI",
+    "PI "
+  ],
+  "result": {
+    "id": "tecton:tape_measure"
+  }
+}

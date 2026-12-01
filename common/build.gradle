@@ -1,0 +1,48 @@
+plugins {
+    id 'multiloader-common'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    neoFormVersion = neo_form_version
+    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+}
+
+def isDatagen = gradle.startParameter.taskNames.any { it.endsWith('runDatagen') }
+
+sourceSets {
+    main {
+        resources {
+            if (!isDatagen) {
+                srcDir 'src/generated/resources'
+            }
+            exclude '.cache/**'
+        }
+    }
+}
+
+dependencies {
+    compileOnly "maven.modrinth:jei:${jei_modrinth_id}"
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava file('src/main/java')
+    commonResources file('src/main/resources')
+    if (!isDatagen) {
+        commonResources file('src/generated/resources')
+    }
+}
