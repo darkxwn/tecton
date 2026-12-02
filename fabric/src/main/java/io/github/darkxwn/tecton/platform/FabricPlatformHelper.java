@@ -16,6 +16,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -59,6 +61,16 @@ public class FabricPlatformHelper implements IPlatformHelper {
         Identifier id = Constants.id(name);
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
         T registered = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
+        return () -> registered;
+    }
+
+    @Override
+    public <T extends Recipe<?>> Supplier<RecipeSerializer<T>> registerRecipeSerializer(
+            String name,
+            RecipeSerializer<T> serializer
+    ) {
+        Identifier id = Constants.id(name);
+        RecipeSerializer<T> registered = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id, serializer);
         return () -> registered;
     }
 

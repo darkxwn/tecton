@@ -54,5 +54,9 @@ public class TectonJeiPlugin implements IModPlugin {
                 ModItems.DRAFTING_COMPASS.get(),
                 Component.translatable("jei.tecton.drafting_compass.info")
         );
+        registration.addIngredientInfo(
+                ModItems.GREENERY_POUCH.get(),
+                Component.translatable("jei.tecton.greenery_pouch.info")
+        );
     }
 }

@@ -2,6 +2,7 @@ package io.github.darkxwn.tecton.registry;
 
 import com.mojang.serialization.Codec;
 import io.github.darkxwn.tecton.item.component.DraftingCompassData;
+import io.github.darkxwn.tecton.item.component.GreeneryPouchData;
 import io.github.darkxwn.tecton.item.component.TapeMeasureData;
 import io.github.darkxwn.tecton.item.component.WrenchMode;
 import io.github.darkxwn.tecton.platform.Services;
@@ -30,6 +31,13 @@ public final class ModDataComponents {
                     "drafting_compass_data",
                     builder -> builder.persistent(DraftingCompassData.CODEC)
                             .networkSynchronized(DraftingCompassData.STREAM_CODEC)
+            );
+
+    public static final Supplier<DataComponentType<GreeneryPouchData>> GREENERY_POUCH_DATA =
+            Services.PLATFORM.registerDataComponent(
+                    "greenery_pouch_data",
+                    builder -> builder.persistent(GreeneryPouchData.CODEC)
+                            .networkSynchronized(GreeneryPouchData.STREAM_CODEC)
             );
 
     private ModDataComponents() {

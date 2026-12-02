@@ -1,5 +1,6 @@
 package io.github.darkxwn.tecton;
 
+import io.github.darkxwn.tecton.recipe.GreeneryPouchRechargeRecipe;
 import io.github.darkxwn.tecton.registry.ModItems;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -17,10 +18,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.data.tags.BlockItemTagAppender;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -55,6 +58,7 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
             BlockItemTagAppender<Item> durability = builder(ItemTags.DURABILITY_ENCHANTABLE);
             ModItems.trowels().forEach(item -> durability.add(keyOf(item.get())));
             ModItems.spatulas().forEach(item -> durability.add(keyOf(item.get())));
+            durability.add(keyOf(ModItems.GREENERY_POUCH.get()));
 
             builder(TRINKETS_LEGS_BELT).add(keyOf(ModItems.MAGNET.get()));
             builder(TRINKETS_HEAD_HAT).add(keyOf(ModItems.HARD_HAT.get()));
@@ -86,6 +90,7 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
             itemModelGenerator.generateFlatItem(ModItems.HARD_HAT.get(), ModelTemplates.FLAT_ITEM);
             itemModelGenerator.generateFlatItem(ModItems.WRENCH.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
             itemModelGenerator.generateFlatItem(ModItems.DRAFTING_COMPASS.get(), ModelTemplates.FLAT_ITEM);
+            itemModelGenerator.generateFlatItem(ModItems.GREENERY_POUCH.get(), ModelTemplates.FLAT_ITEM);
         }
     }
 
@@ -124,6 +129,9 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
                     registerHardHatRecipe();
                     registerWrenchRecipe();
                     registerDraftingCompassRecipe();
+                    registerGreeneryPouchRecipes();
+                    SpecialRecipeBuilder.special(() -> GreeneryPouchRechargeRecipe.INSTANCE)
+                            .save(this.output, Constants.id("greenery_pouch_recharge").toString());
                 }
 
                 private void registerTrowelRecipe(ItemLike result, Item material) {
@@ -212,6 +220,34 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
                             .group("drafting_compass")
                             .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                             .save(this.output);
+                }
+
+                private void registerGreeneryPouchRecipes() {
+                    registerGreeneryPouchRecipe("FMS", null);
+                    registerGreeneryPouchRecipe("FSM", Constants.id("greenery_pouch_fsm").toString());
+                    registerGreeneryPouchRecipe("MFS", Constants.id("greenery_pouch_mfs").toString());
+                    registerGreeneryPouchRecipe("MSF", Constants.id("greenery_pouch_msf").toString());
+                    registerGreeneryPouchRecipe("SFM", Constants.id("greenery_pouch_sfm").toString());
+                    registerGreeneryPouchRecipe("SMF", Constants.id("greenery_pouch_smf").toString());
+                }
+
+                private void registerGreeneryPouchRecipe(String topRow, String customId) {
+                    var builder = shaped(RecipeCategory.TOOLS, ModItems.GREENERY_POUCH.get())
+                            .define('F', BlockItemTags.FLOWERS.item())
+                            .define('M', ItemTags.MUSHROOMS)
+                            .define('S', ItemTags.CHICKEN_FOOD)
+                            .define('L', Items.LEATHER)
+                            .define('T', Items.STRING)
+                            .pattern(topRow)
+                            .pattern("LTL")
+                            .pattern("LLL")
+                            .group("greenery_pouch")
+                            .unlockedBy(getHasName(Items.LEATHER), has(Items.LEATHER));
+                    if (customId == null) {
+                        builder.save(this.output);
+                    } else {
+                        builder.save(this.output, customId);
+                    }
                 }
             };
         }

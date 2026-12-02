@@ -9,7 +9,7 @@
 
 Survival-friendly building tools for Minecraft **26.3** (Fabric), structured with a MultiLoader (`common` + `fabric`) architecture.
 
-**Current version:** `v0.2.0`
+**Current version:** `v0.2.1`
 
 ## Tools
 
@@ -20,6 +20,7 @@ Survival-friendly building tools for Minecraft **26.3** (Fabric), structured wit
 - **Builder's Hard Hat**: Equippable in the head armor slot or Trinkets `head/hat` slot (visually replacing any helmet underneath). Grants `+1.5` block interaction range and full protection against falling anvils and stalactites.
 - **Builder's Wrench**: `Shift + Right-Click` switches modes (`Rotate`, `Top / Bottom`, `Corner Shape`). Rotates blocks, pillars, logs, and chests (splitting double chests cleanly with inventories preserved), flips slabs (`Top`/`Bottom`), stairs, trapdoors, and cycles stair corner shapes.
 - **Drafting Compass**: Right-click a block to highlight a horizontal circle centered there (radius `3` by default, minimum `1`), visible to nearby players while held. `Shift + Mouse Wheel` adjusts radius; right-click air or exit the world to clear.
+- **Greenery Pouch**: Holds `64` charges (enchantable with Unbreaking, never breaks at `0`). `Shift + Right-Click` cycles **Create** (turns dirt soils into grass blocks and netherrack into nylium), **Sow** (plants grass, flowers, nether flora, or mushrooms on stone/cobble), and **Clear** (clears plants or reverts grass/nylium); `Shift + Mouse Wheel` toggles `1x1` / `3x3`. Recharge via crafting with Bone Meal (`+16`) or Seeds (`+8`), or by breaking plants with it (`+1`).
 
 ## Optional Integrations
 

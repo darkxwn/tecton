@@ -18,6 +18,7 @@
   "item.tecton.hard_hat": "Строительная каска",
   "item.tecton.wrench": "Строительный ключ",
   "item.tecton.drafting_compass": "Циркуль",
+  "item.tecton.greenery_pouch": "Мешочек с зеленью",
 
   "item.tecton.trowel.desc": "Ставит случайный блок из хотбара.",
   "item.tecton.spatula.desc": "Заменяет блок на блок из левой руки с сохранением поворота/формы и выбивает исходный блок целиком.",
@@ -26,6 +27,7 @@
   "item.tecton.hard_hat.desc": "Даёт +1.5 к дальности до блоков и защищает от падающих наковален и сталактитов. Надевается на голову или в слот hat.",
   "item.tecton.wrench.desc": "Меняет поворот, положение (верх/низ) или угол ступенек. Shift + ПКМ — сменить режим.",
   "item.tecton.drafting_compass.desc": "ПКМ по блоку — центр круга (по воздуху — сброс). Shift + колёсико меняет радиус.",
+  "item.tecton.greenery_pouch.desc": "Превращает землю в дёрн/нилий, засеивает растительностью или очищает её. Shift + ПКМ — режим; Shift + колёсико — радиус.",
 
   "tooltip.tecton.mode": "Режим: %s",
   "tooltip.tecton.tape_measure.mode.distance": "Дистанция",
@@ -36,6 +38,13 @@
   "tooltip.tecton.wrench.mode.flip": "Верх / Низ",
   "tooltip.tecton.wrench.mode.shape": "Угол",
   "tooltip.tecton.drafting_compass.radius": "Радиус: %s",
+  "tooltip.tecton.greenery_pouch.mode.create": "Создание",
+  "tooltip.tecton.greenery_pouch.mode.sow": "Засеивание",
+  "tooltip.tecton.greenery_pouch.mode.clear": "Очистка",
+  "tooltip.tecton.greenery_pouch.radius": "Радиус: %s",
+  "tooltip.tecton.greenery_pouch.radius.1x1": "1×1",
+  "tooltip.tecton.greenery_pouch.radius.3x3": "3×3",
+  "tooltip.tecton.greenery_pouch.charges": "Заряды: %s",
 
   "message.tecton.spatula.tier_too_low": "Недостаточный уровень шпателя для этого блока",
   "message.tecton.tape_measure.point_a": "Точка A: %s, %s, %s",
@@ -52,6 +61,12 @@
   "message.tecton.drafting_compass.center_set": "Центр: %s, %s, %s | Радиус: %s (D=%s)",
   "message.tecton.drafting_compass.radius": "Радиус: %s (Диаметр: %s)",
   "message.tecton.drafting_compass.cleared": "Круг сброшен",
+  "message.tecton.greenery_pouch.mode_changed": "Режим: %s",
+  "message.tecton.greenery_pouch.radius_changed": "Радиус: %s",
+  "message.tecton.greenery_pouch.charges": "Заряды: %s / %s",
+  "message.tecton.greenery_pouch.empty": "Мешочек с зеленью пуст! Сломайте растения или объедините с костной мукой/семенами.",
+  "message.tecton.greenery_pouch.needs_nylium": "Сначала превратите незерак в нилий в режиме «Создание»",
+  "message.tecton.greenery_pouch.too_bright_mushroom": "Слишком светло для грибов (нужна освещённость ниже 13)",
 
   "jei.tecton.trowel.info": "Строительный мастерок ставит случайный блок из хотбара (слоты 1–9), упрощая создание текстурированных стен и дорожек в выживании. Зачаровывается на Прочность и Починку.",
   "jei.tecton.spatula.info": "Держите шпатель в основной руке, а заменяющий блок — в левой. ПКМ заменяет блок с переносом поворота, формы, оси, половины и воды (facing, half, shape, axis, waterlogged) и выбивает исходный блок целиком. Зачаровывается на Прочность и Починку.",
@@ -59,5 +74,6 @@
   "jei.tecton.magnet.info": "Shift + ПКМ включает или выключает магнит. Когда включён в инвентаре или в слоте пояса Trinkets (legs/belt), притягивает предметы в радиусе 6 блоков (на паузе при зажатом Shift).",
   "jei.tecton.hard_hat.info": "Строительная каска без прочности. Надевается как обычный шлем или в слот Trinkets (head/hat), заменяя отображение шлема под ней. Даёт +1.5 к дальности взаимодействия с блоками и полностью защищает от падающих наковален и сталактитов.",
   "jei.tecton.wrench.info": "Строительный ключ с тремя режимами (Shift + ПКМ): Поворот (крутит блоки, брёвна/столбы и сундуки, аккуратно отсоединяя кликнутую половину двойного сундука с сохранением инвентаря), Верх / Низ (полублоки, ступеньки, люки, направленные блоки) и Угол (форма угла ступенек).",
-  "jei.tecton.drafting_compass.info": "ПКМ по блоку размечает горизонтальный круг начиная с радиуса 3. Зажмите Shift и крутите колёсико мыши для изменения радиуса (минимум 1). ПКМ по воздуху сбрасывает разметку; круг автоматически сбрасывается при выходе из мира."
+  "jei.tecton.drafting_compass.info": "ПКМ по блоку размечает горизонтальный круг начиная с радиуса 3. Зажмите Shift и крутите колёсико мыши для изменения радиуса (минимум 1). ПКМ по воздуху сбрасывает разметку; круг автоматически сбрасывается при выходе из мира.",
+  "jei.tecton.greenery_pouch.info": "Мешочек с зеленью вмещает 64 заряда и не ломается при 0. Зачаровывается на Прочность. Режимы (Shift + ПКМ): Создание (превращает любую землю в дёрн, а незерак — в нилий), Засеивание (сажает траву, цветы, адскую растительность на нилии и грибы на камне/булыжнике) и Очистка (убирает растительность или возвращает дёрн/нилий обратно). Shift + колёсико переключает 1×1 и 3×3. Зарядка в крафте костной мукой (+16) или семенами (+8), либо при ломании растений ЛКМ (+1)."
 }

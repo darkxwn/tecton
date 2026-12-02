@@ -1,6 +1,7 @@
 package io.github.darkxwn.tecton.registry;
 
 import io.github.darkxwn.tecton.item.DraftingCompassItem;
+import io.github.darkxwn.tecton.item.GreeneryPouchItem;
 import io.github.darkxwn.tecton.item.HardHatItem;
 import io.github.darkxwn.tecton.item.MagnetItem;
 import io.github.darkxwn.tecton.item.SpatulaItem;
@@ -8,6 +9,7 @@ import io.github.darkxwn.tecton.item.TapeMeasureItem;
 import io.github.darkxwn.tecton.item.TrowelItem;
 import io.github.darkxwn.tecton.item.WrenchItem;
 import io.github.darkxwn.tecton.item.component.DraftingCompassData;
+import io.github.darkxwn.tecton.item.component.GreeneryPouchData;
 import io.github.darkxwn.tecton.item.component.TapeMeasureData;
 import io.github.darkxwn.tecton.item.component.WrenchMode;
 import io.github.darkxwn.tecton.platform.Services;
@@ -72,6 +74,14 @@ public final class ModItems {
             new Item.Properties()
     );
 
+    public static final Supplier<GreeneryPouchItem> GREENERY_POUCH = Services.PLATFORM.registerItem(
+            "greenery_pouch",
+            props -> new GreeneryPouchItem(
+                    props.component(ModDataComponents.GREENERY_POUCH_DATA.get(), GreeneryPouchData.DEFAULT)
+            ),
+            new Item.Properties()
+    );
+
     private ModItems() {
     }
 
@@ -103,7 +113,7 @@ public final class ModItems {
         return List.of(
                 COPPER_TROWEL, IRON_TROWEL, GOLDEN_TROWEL, DIAMOND_TROWEL, NETHERITE_TROWEL,
                 COPPER_SPATULA, IRON_SPATULA, GOLDEN_SPATULA, DIAMOND_SPATULA, NETHERITE_SPATULA,
-                TAPE_MEASURE, MAGNET, HARD_HAT, WRENCH, DRAFTING_COMPASS
+                TAPE_MEASURE, MAGNET, HARD_HAT, WRENCH, DRAFTING_COMPASS, GREENERY_POUCH
         );
     }
 

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "greenery_pouch",
+  "key": {
+    "F": "#minecraft:flowers",
+    "L": "minecraft:leather",
+    "M": "#minecraft:mushrooms",
+    "S": "#minecraft:chicken_food",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "MSF",
+    "LTL",
+    "LLL"
+  ],
+  "result": {
+    "id": "tecton:greenery_pouch"
+  }
+}

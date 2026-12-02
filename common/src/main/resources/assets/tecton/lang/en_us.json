@@ -18,6 +18,7 @@
   "item.tecton.hard_hat": "Builder's Hard Hat",
   "item.tecton.wrench": "Builder's Wrench",
   "item.tecton.drafting_compass": "Drafting Compass",
+  "item.tecton.greenery_pouch": "Greenery Pouch",
 
   "item.tecton.trowel.desc": "Places a random block from your hotbar.",
   "item.tecton.spatula.desc": "Swaps the clicked block with the one in your offhand, preserving orientation and dropping the original intact.",
@@ -26,6 +27,7 @@
   "item.tecton.hard_hat.desc": "Grants +1.5 block reach and protects from falling anvils and stalactites. Fits in head or Trinkets hat slot.",
   "item.tecton.wrench.desc": "Adjusts block orientation, half, or stair corner shape. Shift + Right-Click switches mode.",
   "item.tecton.drafting_compass.desc": "Right-click a block to mark a circle (air to clear). Shift + Scroll changes radius.",
+  "item.tecton.greenery_pouch.desc": "Turns soil into grass/nylium, sows flora, or clears foliage. Shift + Right-Click switches mode; Shift + Scroll changes radius.",
 
   "tooltip.tecton.mode": "Mode: %s",
   "tooltip.tecton.tape_measure.mode.distance": "Distance",
@@ -36,6 +38,13 @@
   "tooltip.tecton.wrench.mode.flip": "Top / Bottom",
   "tooltip.tecton.wrench.mode.shape": "Corner Shape",
   "tooltip.tecton.drafting_compass.radius": "Radius: %s",
+  "tooltip.tecton.greenery_pouch.mode.create": "Create",
+  "tooltip.tecton.greenery_pouch.mode.sow": "Sow",
+  "tooltip.tecton.greenery_pouch.mode.clear": "Clear",
+  "tooltip.tecton.greenery_pouch.radius": "Radius: %s",
+  "tooltip.tecton.greenery_pouch.radius.1x1": "1x1",
+  "tooltip.tecton.greenery_pouch.radius.3x3": "3x3",
+  "tooltip.tecton.greenery_pouch.charges": "Charges: %s",
 
   "message.tecton.spatula.tier_too_low": "Spatula tier is too low for this block",
   "message.tecton.tape_measure.point_a": "Point A: %s, %s, %s",
@@ -52,6 +61,12 @@
   "message.tecton.drafting_compass.center_set": "Center: %s, %s, %s | Radius: %s (D=%s)",
   "message.tecton.drafting_compass.radius": "Radius: %s (Diameter: %s)",
   "message.tecton.drafting_compass.cleared": "Circle cleared",
+  "message.tecton.greenery_pouch.mode_changed": "Mode: %s",
+  "message.tecton.greenery_pouch.radius_changed": "Radius: %s",
+  "message.tecton.greenery_pouch.charges": "Charges: %s / %s",
+  "message.tecton.greenery_pouch.empty": "Greenery Pouch is out of charges! Break plants or craft with bone meal/seeds.",
+  "message.tecton.greenery_pouch.needs_nylium": "Turn netherrack into nylium in Create mode first",
+  "message.tecton.greenery_pouch.too_bright_mushroom": "Too bright for mushrooms (needs light level below 13)",
 
   "jei.tecton.trowel.info": "Builder's Trowel places a random placeable block from your hotbar (slots 1-9), making textured walls and paths easy in survival. Enchantable with Unbreaking and Mending.",
   "jei.tecton.spatula.info": "Hold the Spatula in your main hand and a replacement block in your offhand. Right-click a block to swap it (preserving facing, half, shape, axis, and waterlogging) and drop the original block intact. Enchantable with Unbreaking and Mending.",
@@ -59,5 +74,6 @@
   "jei.tecton.magnet.info": "Shift + Right-Click to toggle on or off. While enabled in your inventory or Trinkets belt slot, pulls nearby dropped items within 6 blocks unless sneaking.",
   "jei.tecton.hard_hat.info": "Builder's Hard Hat with no durability. Equip it in the head armor slot or Trinkets hat slot (visually overrides any helmet underneath) for +1.5 block interaction reach and full protection against falling anvils and stalactites.",
   "jei.tecton.wrench.info": "Builder's Wrench with three modes (Shift + Right-Click): Rotate (blocks, pillars, chests - splitting double chests cleanly while keeping inventories), Top/Bottom (slabs, stairs, trapdoors, vertical blocks), and Corner Shape (stairs).",
-  "jei.tecton.drafting_compass.info": "Right-click a block to outline a horizontal circle starting at radius 3. Hold Shift and scroll the mouse wheel to adjust the radius (minimum 1). Right-click air to clear; resets automatically on world exit."
+  "jei.tecton.drafting_compass.info": "Right-click a block to outline a horizontal circle starting at radius 3. Hold Shift and scroll the mouse wheel to adjust the radius (minimum 1). Right-click air to clear; resets automatically on world exit.",
+  "jei.tecton.greenery_pouch.info": "Greenery Pouch holds 64 charges and never breaks at 0. Enchantable with Unbreaking. Modes (Shift + Right-Click): Create (turns dirt variants into grass blocks and netherrack into nylium), Sow (places grass, flowers, nether flora, or mushrooms on stone/cobble), and Clear (removes foliage or reverts grass/nylium back to dirt/netherrack). Shift + Scroll toggles 1x1 / 3x3 area. Recharge by crafting with Bone Meal (+16) or Seeds (+8), or breaking grass/flowers/fungi with it (+1)."
 }

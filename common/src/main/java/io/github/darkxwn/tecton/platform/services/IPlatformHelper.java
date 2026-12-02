@@ -7,6 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,6 +33,11 @@ public interface IPlatformHelper {
             String name,
             Function<Item.Properties, T> factory,
             Item.Properties properties
+    );
+
+    <T extends Recipe<?>> Supplier<RecipeSerializer<T>> registerRecipeSerializer(
+            String name,
+            RecipeSerializer<T> serializer
     );
 
     boolean canBreakBlock(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity);
