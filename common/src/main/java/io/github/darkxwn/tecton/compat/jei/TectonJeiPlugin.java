@@ -42,5 +42,17 @@ public class TectonJeiPlugin implements IModPlugin {
                 ModItems.MAGNET.get(),
                 Component.translatable("jei.tecton.magnet.info")
         );
+        registration.addIngredientInfo(
+                ModItems.HARD_HAT.get(),
+                Component.translatable("jei.tecton.hard_hat.info")
+        );
+        registration.addIngredientInfo(
+                ModItems.WRENCH.get(),
+                Component.translatable("jei.tecton.wrench.info")
+        );
+        registration.addIngredientInfo(
+                ModItems.DRAFTING_COMPASS.get(),
+                Component.translatable("jei.tecton.drafting_compass.info")
+        );
     }
 }

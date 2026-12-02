@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.BlockHitResult;
@@ -129,7 +131,11 @@ public class SpatulaItem extends Item {
         ItemStack virtualTool = createSilkTouchTool(serverLevel, material, oldState);
         List<ItemStack> drops = Block.getDrops(oldState, serverLevel, pos, null, serverPlayer, virtualTool);
 
-        serverLevel.setBlock(pos, targetState, Block.UPDATE_ALL);
+        int updateFlags = oldState.hasProperty(BlockStateProperties.STAIRS_SHAPE)
+                && targetState.hasProperty(BlockStateProperties.STAIRS_SHAPE)
+                ? Block.UPDATE_NEIGHBORS | Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE
+                : Block.UPDATE_ALL;
+        serverLevel.setBlock(pos, targetState, updateFlags);
         replacementItem.getBlock().setPlacedBy(serverLevel, pos, targetState, serverPlayer, offhand);
 
         if (!serverPlayer.hasInfiniteMaterials()) {
@@ -197,21 +203,67 @@ public class SpatulaItem extends Item {
     private static BlockState copyCompatibleProperties(BlockState source, BlockState target) {
         BlockState updated = copyIfPresent(source, target, BlockStateProperties.FACING);
         updated = copyIfPresent(source, updated, BlockStateProperties.HORIZONTAL_FACING);
+        updated = copyIfPresent(source, updated, BlockStateProperties.FACING_HOPPER);
+        updated = copyHorizontalFacingCross(source, updated);
         updated = copyIfPresent(source, updated, BlockStateProperties.AXIS);
         updated = copyIfPresent(source, updated, BlockStateProperties.HORIZONTAL_AXIS);
         updated = copyIfPresent(source, updated, BlockStateProperties.HALF);
         updated = copyIfPresent(source, updated, BlockStateProperties.STAIRS_SHAPE);
-        updated = copyIfPresent(source, updated, BlockStateProperties.WATERLOGGED);
+        updated = copySlabAndHalf(source, updated);
 
-        if (source.hasProperty(BlockStateProperties.SLAB_TYPE)
-                && updated.hasProperty(BlockStateProperties.SLAB_TYPE)) {
-            SlabType oldSlab = source.getValue(BlockStateProperties.SLAB_TYPE);
-            SlabType newSlab = updated.getValue(BlockStateProperties.SLAB_TYPE);
-            if (oldSlab != SlabType.DOUBLE && newSlab != SlabType.DOUBLE) {
-                updated = updated.setValue(BlockStateProperties.SLAB_TYPE, oldSlab);
-            }
+        if (!isDoubleSlab(updated)) {
+            updated = copyIfPresent(source, updated, BlockStateProperties.WATERLOGGED);
         }
         return updated;
+    }
+
+    private static BlockState copyHorizontalFacingCross(BlockState source, BlockState target) {
+        if (source.hasProperty(BlockStateProperties.FACING)
+                && target.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+            Direction direction = source.getValue(BlockStateProperties.FACING);
+            if (direction.getAxis().isHorizontal()) {
+                return target.setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
+            }
+        }
+        if (source.hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                && target.hasProperty(BlockStateProperties.FACING)) {
+            Direction direction = source.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            if (BlockStateProperties.FACING.getPossibleValues().contains(direction)) {
+                return target.setValue(BlockStateProperties.FACING, direction);
+            }
+        }
+        return target;
+    }
+
+    private static BlockState copySlabAndHalf(BlockState source, BlockState target) {
+        if (source.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && target.hasProperty(BlockStateProperties.SLAB_TYPE)) {
+            SlabType oldSlab = source.getValue(BlockStateProperties.SLAB_TYPE);
+            SlabType newSlab = target.getValue(BlockStateProperties.SLAB_TYPE);
+            if (oldSlab != SlabType.DOUBLE && newSlab != SlabType.DOUBLE) {
+                return target.setValue(BlockStateProperties.SLAB_TYPE, oldSlab);
+            }
+            return target;
+        }
+        if (source.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && target.hasProperty(BlockStateProperties.HALF)) {
+            SlabType oldSlab = source.getValue(BlockStateProperties.SLAB_TYPE);
+            if (oldSlab == SlabType.TOP || oldSlab == SlabType.BOTTOM) {
+                return target.setValue(BlockStateProperties.HALF, oldSlab == SlabType.TOP ? Half.TOP : Half.BOTTOM);
+            }
+        }
+        if (source.hasProperty(BlockStateProperties.HALF)
+                && target.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && target.getValue(BlockStateProperties.SLAB_TYPE) != SlabType.DOUBLE) {
+            Half oldHalf = source.getValue(BlockStateProperties.HALF);
+            return target.setValue(BlockStateProperties.SLAB_TYPE, oldHalf == Half.TOP ? SlabType.TOP : SlabType.BOTTOM);
+        }
+        return target;
+    }
+
+    private static boolean isDoubleSlab(BlockState state) {
+        return state.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && state.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.DOUBLE;
     }
 
     private static <T extends Comparable<T>> BlockState copyIfPresent(

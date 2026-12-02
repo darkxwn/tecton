@@ -19,9 +19,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Renders 3D block markers, connecting line, and midpoint highlights for {@link TapeMeasureItem}.
+ * Renders 3D block markers, connecting line, and midpoint highlights for {@link TapeMeasureItem}
+ * held by the local player and nearby players in multiplayer.
  */
 public final class TapeMeasureRenderer {
+    private static final double MAX_SHARED_RENDER_DIST_SQR = 160.0 * 160.0;
+
     private static final int POINT_A_STROKE = 0xFFFFC107;
     private static final int POINT_A_FILL = 0x40FFC107;
     private static final int POINT_B_STROKE = 0xFF00E5FF;
@@ -37,31 +40,51 @@ public final class TapeMeasureRenderer {
     public static void render() {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
-        Player player = minecraft.player;
-        if (level == null || player == null) {
+        Player localPlayer = minecraft.player;
+        if (level == null || localPlayer == null) {
             return;
         }
 
-        ItemStack heldTape = findHeldTapeMeasure(player);
-        if (heldTape.isEmpty()) {
-            return;
+        ResourceKey<Level> currentDim = level.dimension();
+        for (Player targetPlayer : level.players()) {
+            if (targetPlayer != localPlayer && targetPlayer.isSpectator()) {
+                continue;
+            }
+            ItemStack heldTape = findHeldTapeMeasure(targetPlayer);
+            if (!heldTape.isEmpty()) {
+                renderForPlayer(targetPlayer, localPlayer, currentDim, heldTape);
+            }
         }
+    }
 
+    private static void renderForPlayer(
+            Player owner,
+            Player localPlayer,
+            ResourceKey<Level> currentDim,
+            ItemStack heldTape
+    ) {
         TapeMeasureData data = TapeMeasureItem.getData(heldTape);
         if (data.pointA().isEmpty()) {
             return;
         }
 
-        ResourceKey<Level> currentDim = level.dimension();
         GlobalPos globalA = data.pointA().get();
         if (!globalA.dimension().equals(currentDim)) {
             return;
         }
 
+        boolean isLocal = owner == localPlayer;
         BlockPos posA = globalA.pos();
+        if (!isLocal && posA.distSqr(localPlayer.blockPosition()) > MAX_SHARED_RENDER_DIST_SQR) {
+            return;
+        }
+
         Gizmos.cuboid(posA, 0.008F, GizmoStyle.strokeAndFill(POINT_A_STROKE, 2.5F, POINT_A_FILL));
 
         if (data.pointB().isEmpty()) {
+            if (!isLocal) {
+                renderLabel(owner.getName().getString(), Vec3.atCenterOf(posA).add(0.0, 0.75, 0.0));
+            }
             return;
         }
 
@@ -82,20 +105,32 @@ public final class TapeMeasureRenderer {
             int spanY = Math.abs(posB.getY() - posA.getY()) + 1;
             int spanZ = Math.abs(posB.getZ() - posA.getZ()) + 1;
             double distance = Math.sqrt(posA.distSqr(posB));
-            String label = String.format(Locale.ROOT, "%d x %d x %d (%.1f)", spanX, spanY, spanZ, distance);
+            String dimensions = String.format(Locale.ROOT, "%d x %d x %d (%.1f)", spanX, spanY, spanZ, distance);
+            String label = isLocal ? dimensions : owner.getName().getString() + " | " + dimensions;
             Vec3 labelPos = centerA.add(centerB).scale(0.5).add(0.0, 0.55, 0.0);
-            Gizmos.billboardText(
-                    label,
-                    labelPos,
-                    TextGizmo.Style.forColorAndCentered(LABEL_COLOR).withScale(0.45F)
-            ).setAlwaysOnTop();
+            renderLabel(label, labelPos);
         } else {
             MidpointResult midpoint = TapeMeasureData.computeMidpoint(posA, posB);
             GizmoStyle midpointStyle = GizmoStyle.strokeAndFill(MIDPOINT_STROKE, 3.0F, MIDPOINT_FILL);
             for (BlockPos centerBlock : midpoint.blocks()) {
                 Gizmos.cuboid(centerBlock, 0.014F, midpointStyle).setAlwaysOnTop();
             }
+            if (!isLocal && !midpoint.blocks().isEmpty()) {
+                Vec3 midpointLabelPos = Vec3.atCenterOf(midpoint.min())
+                        .add(Vec3.atCenterOf(midpoint.max()))
+                        .scale(0.5)
+                        .add(0.0, 0.8, 0.0);
+                renderLabel(owner.getName().getString(), midpointLabelPos);
+            }
         }
+    }
+
+    private static void renderLabel(String text, Vec3 position) {
+        Gizmos.billboardText(
+                text,
+                position,
+                TextGizmo.Style.forColorAndCentered(LABEL_COLOR).withScale(0.45F)
+        ).setAlwaysOnTop();
     }
 
     private static ItemStack findHeldTapeMeasure(Player player) {

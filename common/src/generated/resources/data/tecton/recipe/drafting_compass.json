@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "drafting_compass",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:iron_nugget",
+    "Y": "minecraft:yellow_dye"
+  },
+  "pattern": [
+    " I ",
+    "I I",
+    "N Y"
+  ],
+  "result": {
+    "id": "tecton:drafting_compass"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "target": "tecton:hard_hat",
+  "render": [
+    {
+      "type": "minecraft:equipment_replace",
+      "asset": "tecton:hard_hat",
+      "equipment_slot": "head"
+    }
+  ]
+}

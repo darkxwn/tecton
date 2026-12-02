@@ -1,10 +1,15 @@
 package io.github.darkxwn.tecton.registry;
 
+import io.github.darkxwn.tecton.item.DraftingCompassItem;
+import io.github.darkxwn.tecton.item.HardHatItem;
 import io.github.darkxwn.tecton.item.MagnetItem;
 import io.github.darkxwn.tecton.item.SpatulaItem;
 import io.github.darkxwn.tecton.item.TapeMeasureItem;
 import io.github.darkxwn.tecton.item.TrowelItem;
+import io.github.darkxwn.tecton.item.WrenchItem;
+import io.github.darkxwn.tecton.item.component.DraftingCompassData;
 import io.github.darkxwn.tecton.item.component.TapeMeasureData;
+import io.github.darkxwn.tecton.item.component.WrenchMode;
 import io.github.darkxwn.tecton.platform.Services;
 import java.util.List;
 import java.util.function.Supplier;
@@ -45,6 +50,28 @@ public final class ModItems {
             new Item.Properties()
     );
 
+    public static final Supplier<HardHatItem> HARD_HAT = Services.PLATFORM.registerItem(
+            "hard_hat",
+            HardHatItem::new,
+            new Item.Properties()
+    );
+
+    public static final Supplier<WrenchItem> WRENCH = Services.PLATFORM.registerItem(
+            "wrench",
+            props -> new WrenchItem(
+                    props.component(ModDataComponents.WRENCH_MODE.get(), WrenchMode.ROTATE)
+            ),
+            new Item.Properties()
+    );
+
+    public static final Supplier<DraftingCompassItem> DRAFTING_COMPASS = Services.PLATFORM.registerItem(
+            "drafting_compass",
+            props -> new DraftingCompassItem(
+                    props.component(ModDataComponents.DRAFTING_COMPASS_DATA.get(), DraftingCompassData.DEFAULT)
+            ),
+            new Item.Properties()
+    );
+
     private ModItems() {
     }
 
@@ -76,7 +103,7 @@ public final class ModItems {
         return List.of(
                 COPPER_TROWEL, IRON_TROWEL, GOLDEN_TROWEL, DIAMOND_TROWEL, NETHERITE_TROWEL,
                 COPPER_SPATULA, IRON_SPATULA, GOLDEN_SPATULA, DIAMOND_SPATULA, NETHERITE_SPATULA,
-                TAPE_MEASURE, MAGNET
+                TAPE_MEASURE, MAGNET, HARD_HAT, WRENCH, DRAFTING_COMPASS
         );
     }
 

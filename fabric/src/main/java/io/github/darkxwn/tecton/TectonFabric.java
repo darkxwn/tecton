@@ -1,15 +1,25 @@
 package io.github.darkxwn.tecton;
 
+import io.github.darkxwn.tecton.item.DraftingCompassItem;
+import io.github.darkxwn.tecton.item.TapeMeasureItem;
+import io.github.darkxwn.tecton.network.DraftingCompassScrollPayload;
 import io.github.darkxwn.tecton.registry.ModItems;
+import io.github.darkxwn.tecton.service.HardHatService;
 import io.github.darkxwn.tecton.service.MagnetService;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
@@ -30,6 +40,46 @@ public class TectonFabric implements ModInitializer {
                         .build()
         );
 
-        ServerTickEvents.END_SERVER_TICK.register(MagnetService::tickServer);
+        PayloadTypeRegistry.serverboundPlay().register(
+                DraftingCompassScrollPayload.TYPE,
+                DraftingCompassScrollPayload.STREAM_CODEC
+        );
+        ServerPlayNetworking.registerGlobalReceiver(
+                DraftingCompassScrollPayload.TYPE,
+                (payload, context) -> context.server().execute(() ->
+                        DraftingCompassItem.adjustRadius(context.player(), payload.delta()))
+        );
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            MagnetService.tickServer(server);
+            HardHatService.tickServer(server);
+        });
+
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+            if (HardHatService.shouldNegateDamage(entity, source)) {
+                entity.level().playSound(
+                        null,
+                        entity.getX(),
+                        entity.getY(),
+                        entity.getZ(),
+                        SoundEvents.SHIELD_BLOCK.value(),
+                        entity.getSoundSource(),
+                        0.6F,
+                        1.4F
+                );
+                return false;
+            }
+            return true;
+        });
+
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                clearTemporaryMarkers(handler.getPlayer()));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+                clearTemporaryMarkers(handler.getPlayer()));
+    }
+
+    private static void clearTemporaryMarkers(Player player) {
+        TapeMeasureItem.clearAllInInventory(player);
+        DraftingCompassItem.clearAllInInventory(player);
     }
 }

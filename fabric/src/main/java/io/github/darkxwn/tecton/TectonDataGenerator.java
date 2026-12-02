@@ -31,6 +31,8 @@ import net.minecraft.world.level.ItemLike;
 public class TectonDataGenerator implements DataGeneratorEntrypoint {
     private static final TagKey<Item> TRINKETS_LEGS_BELT =
             TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("trinkets", "legs/belt"));
+    private static final TagKey<Item> TRINKETS_HEAD_HAT =
+            TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("trinkets", "head/hat"));
 
     @Override
     public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
@@ -55,6 +57,7 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
             ModItems.spatulas().forEach(item -> durability.add(keyOf(item.get())));
 
             builder(TRINKETS_LEGS_BELT).add(keyOf(ModItems.MAGNET.get()));
+            builder(TRINKETS_HEAD_HAT).add(keyOf(ModItems.HARD_HAT.get()));
         }
 
         private static ResourceKey<Item> keyOf(Item item) {
@@ -80,6 +83,9 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
                     itemModelGenerator.generateFlatItem(item.get(), ModelTemplates.FLAT_HANDHELD_ITEM));
             itemModelGenerator.generateFlatItem(ModItems.TAPE_MEASURE.get(), ModelTemplates.FLAT_ITEM);
             itemModelGenerator.generateFlatItem(ModItems.MAGNET.get(), ModelTemplates.FLAT_ITEM);
+            itemModelGenerator.generateFlatItem(ModItems.HARD_HAT.get(), ModelTemplates.FLAT_ITEM);
+            itemModelGenerator.generateFlatItem(ModItems.WRENCH.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+            itemModelGenerator.generateFlatItem(ModItems.DRAFTING_COMPASS.get(), ModelTemplates.FLAT_ITEM);
         }
     }
 
@@ -115,6 +121,9 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
                     registerMagnetRecipe("R L", null);
                     registerMagnetRecipe("L R", Constants.id("magnet_mirrored").toString());
                     registerTapeMeasureRecipe();
+                    registerHardHatRecipe();
+                    registerWrenchRecipe();
+                    registerDraftingCompassRecipe();
                 }
 
                 private void registerTrowelRecipe(ItemLike result, Item material) {
@@ -165,6 +174,42 @@ public class TectonDataGenerator implements DataGeneratorEntrypoint {
                             .pattern("IYI")
                             .pattern("PI ")
                             .group("tape_measure")
+                            .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                            .save(this.output);
+                }
+
+                private void registerHardHatRecipe() {
+                    shaped(RecipeCategory.TOOLS, ModItems.HARD_HAT.get())
+                            .define('I', Items.IRON_INGOT)
+                            .define('Y', Items.DYE.yellow())
+                            .define('L', Items.LEATHER)
+                            .pattern("IYI")
+                            .pattern("ILI")
+                            .group("hard_hat")
+                            .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                            .save(this.output);
+                }
+
+                private void registerWrenchRecipe() {
+                    shaped(RecipeCategory.TOOLS, ModItems.WRENCH.get())
+                            .define('I', Items.IRON_INGOT)
+                            .pattern(" I ")
+                            .pattern(" II")
+                            .pattern("I  ")
+                            .group("wrench")
+                            .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                            .save(this.output);
+                }
+
+                private void registerDraftingCompassRecipe() {
+                    shaped(RecipeCategory.TOOLS, ModItems.DRAFTING_COMPASS.get())
+                            .define('I', Items.IRON_INGOT)
+                            .define('N', Items.IRON_NUGGET)
+                            .define('Y', Items.DYE.yellow())
+                            .pattern(" I ")
+                            .pattern("I I")
+                            .pattern("N Y")
+                            .group("drafting_compass")
                             .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                             .save(this.output);
                 }

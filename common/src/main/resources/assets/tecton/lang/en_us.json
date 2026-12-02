@@ -15,17 +15,27 @@
 
   "item.tecton.tape_measure": "Tape Measure",
   "item.tecton.magnet": "Magnet",
+  "item.tecton.hard_hat": "Builder's Hard Hat",
+  "item.tecton.wrench": "Builder's Wrench",
+  "item.tecton.drafting_compass": "Drafting Compass",
 
   "item.tecton.trowel.desc": "Places a random block from your hotbar.",
-  "item.tecton.spatula.desc": "Swaps the clicked block with the one in your offhand, dropping the original intact.",
+  "item.tecton.spatula.desc": "Swaps the clicked block with the one in your offhand, preserving orientation and dropping the original intact.",
   "item.tecton.tape_measure.desc": "Right-click blocks to set points (air to clear). Shift + Right-Click switches mode.",
   "item.tecton.magnet.desc": "Pulls nearby items within 6 blocks. Pauses while sneaking. Shift + Right-Click to toggle.",
+  "item.tecton.hard_hat.desc": "Grants +1.5 block reach and protects from falling anvils and stalactites. Fits in head or Trinkets hat slot.",
+  "item.tecton.wrench.desc": "Adjusts block orientation, half, or stair corner shape. Shift + Right-Click switches mode.",
+  "item.tecton.drafting_compass.desc": "Right-click a block to mark a circle (air to clear). Shift + Scroll changes radius.",
 
   "tooltip.tecton.mode": "Mode: %s",
   "tooltip.tecton.tape_measure.mode.distance": "Distance",
   "tooltip.tecton.tape_measure.mode.midpoint": "Midpoint",
   "tooltip.tecton.magnet.state.on": "Enabled",
   "tooltip.tecton.magnet.state.off": "Disabled",
+  "tooltip.tecton.wrench.mode.rotate": "Rotate",
+  "tooltip.tecton.wrench.mode.flip": "Top / Bottom",
+  "tooltip.tecton.wrench.mode.shape": "Corner Shape",
+  "tooltip.tecton.drafting_compass.radius": "Radius: %s",
 
   "message.tecton.spatula.tier_too_low": "Spatula tier is too low for this block",
   "message.tecton.tape_measure.point_a": "Point A: %s, %s, %s",
@@ -37,9 +47,17 @@
   "message.tecton.tape_measure.midpoint_double": "Midpoint (2 blocks): %s, %s, %s and %s, %s, %s",
   "message.tecton.tape_measure.midpoint_area": "Midpoint area: %s, %s, %s .. %s, %s, %s",
   "message.tecton.magnet.toggled": "Magnet: %s",
+  "message.tecton.wrench.mode_changed": "Mode: %s",
+  "message.tecton.wrench.mode_not_applicable": "This mode cannot modify this block",
+  "message.tecton.drafting_compass.center_set": "Center: %s, %s, %s | Radius: %s (D=%s)",
+  "message.tecton.drafting_compass.radius": "Radius: %s (Diameter: %s)",
+  "message.tecton.drafting_compass.cleared": "Circle cleared",
 
   "jei.tecton.trowel.info": "Builder's Trowel places a random placeable block from your hotbar (slots 1-9), making textured walls and paths easy in survival. Enchantable with Unbreaking and Mending.",
-  "jei.tecton.spatula.info": "Hold the Spatula in your main hand and a replacement block in your offhand. Right-click a block to swap it and drop the original block intact (requires matching tool tier). Enchantable with Unbreaking and Mending.",
-  "jei.tecton.tape_measure.info": "Right-click two blocks (up to 128 blocks apart) to measure dimensions/distance or find the exact midpoint (1 block for odd spans, 2 for even spans). Right-click air to clear points; Shift + Right-Click to switch modes.",
-  "jei.tecton.magnet.info": "Shift + Right-Click to toggle on or off. While enabled in your inventory or Trinkets belt slot, pulls nearby dropped items within 6 blocks unless sneaking."
+  "jei.tecton.spatula.info": "Hold the Spatula in your main hand and a replacement block in your offhand. Right-click a block to swap it (preserving facing, half, shape, axis, and waterlogging) and drop the original block intact. Enchantable with Unbreaking and Mending.",
+  "jei.tecton.tape_measure.info": "Right-click two blocks (up to 128 blocks apart) to measure dimensions/distance or find the exact midpoint (1 block for odd spans, 2 for even spans). Right-click air to clear points; Shift + Right-Click to switch modes. Points reset on world exit.",
+  "jei.tecton.magnet.info": "Shift + Right-Click to toggle on or off. While enabled in your inventory or Trinkets belt slot, pulls nearby dropped items within 6 blocks unless sneaking.",
+  "jei.tecton.hard_hat.info": "Builder's Hard Hat with no durability. Equip it in the head armor slot or Trinkets hat slot (visually overrides any helmet underneath) for +1.5 block interaction reach and full protection against falling anvils and stalactites.",
+  "jei.tecton.wrench.info": "Builder's Wrench with three modes (Shift + Right-Click): Rotate (blocks, pillars, chests - splitting double chests cleanly while keeping inventories), Top/Bottom (slabs, stairs, trapdoors, vertical blocks), and Corner Shape (stairs).",
+  "jei.tecton.drafting_compass.info": "Right-click a block to outline a horizontal circle starting at radius 3. Hold Shift and scroll the mouse wheel to adjust the radius (minimum 1). Right-click air to clear; resets automatically on world exit."
 }

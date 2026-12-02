@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "hard_hat",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "Y": "minecraft:yellow_dye"
+  },
+  "pattern": [
+    "IYI",
+    "ILI"
+  ],
+  "result": {
+    "id": "tecton:hard_hat"
+  }
+}

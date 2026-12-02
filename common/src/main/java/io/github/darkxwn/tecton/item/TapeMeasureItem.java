@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -193,6 +194,26 @@ public class TapeMeasureItem extends Item {
                             max.getX(), max.getY(), max.getZ()
                     ).withStyle(ChatFormatting.GREEN)
             );
+        }
+    }
+
+    public static void clearAllInInventory(Player player) {
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            clearPointsIfNeeded(inventory.getItem(i));
+        }
+        if (player.containerMenu != null) {
+            clearPointsIfNeeded(player.containerMenu.getCarried());
+        }
+    }
+
+    private static void clearPointsIfNeeded(ItemStack stack) {
+        if (!(stack.getItem() instanceof TapeMeasureItem)) {
+            return;
+        }
+        TapeMeasureData data = getData(stack);
+        if (data.pointA().isPresent() || data.pointB().isPresent()) {
+            stack.set(ModDataComponents.TAPE_MEASURE_DATA.get(), data.clearPoints());
         }
     }
 

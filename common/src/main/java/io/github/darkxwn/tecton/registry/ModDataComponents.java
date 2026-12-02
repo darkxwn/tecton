@@ -1,7 +1,9 @@
 package io.github.darkxwn.tecton.registry;
 
 import com.mojang.serialization.Codec;
+import io.github.darkxwn.tecton.item.component.DraftingCompassData;
 import io.github.darkxwn.tecton.item.component.TapeMeasureData;
+import io.github.darkxwn.tecton.item.component.WrenchMode;
 import io.github.darkxwn.tecton.platform.Services;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
@@ -17,6 +19,18 @@ public final class ModDataComponents {
             "tape_measure_data",
             builder -> builder.persistent(TapeMeasureData.CODEC).networkSynchronized(TapeMeasureData.STREAM_CODEC)
     );
+
+    public static final Supplier<DataComponentType<WrenchMode>> WRENCH_MODE = Services.PLATFORM.registerDataComponent(
+            "wrench_mode",
+            builder -> builder.persistent(WrenchMode.CODEC).networkSynchronized(WrenchMode.STREAM_CODEC)
+    );
+
+    public static final Supplier<DataComponentType<DraftingCompassData>> DRAFTING_COMPASS_DATA =
+            Services.PLATFORM.registerDataComponent(
+                    "drafting_compass_data",
+                    builder -> builder.persistent(DraftingCompassData.CODEC)
+                            .networkSynchronized(DraftingCompassData.STREAM_CODEC)
+            );
 
     private ModDataComponents() {
     }

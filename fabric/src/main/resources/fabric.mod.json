@@ -15,6 +15,9 @@
   "license": "${mod_license}",
   "icon": "assets/tecton/icon.png",
   "environment": "*",
+  "mixins": [
+    "tecton.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "io.github.darkxwn.tecton.TectonFabric"
