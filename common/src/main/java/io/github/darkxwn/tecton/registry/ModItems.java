@@ -19,18 +19,20 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 
 public final class ModItems {
-    private static final int GOLD_TOOL_DURABILITY = 96;
+    private static final int COPPER_TOOL_DURABILITY = 320;
+    private static final int IRON_TOOL_DURABILITY = 563;
+    private static final int GOLD_TOOL_DURABILITY = 128;
 
     // Trowels
-    public static final Supplier<TrowelItem> COPPER_TROWEL = registerTrowel("copper_trowel", ToolMaterial.COPPER, ToolMaterial.COPPER.durability());
-    public static final Supplier<TrowelItem> IRON_TROWEL = registerTrowel("iron_trowel", ToolMaterial.IRON, ToolMaterial.IRON.durability());
+    public static final Supplier<TrowelItem> COPPER_TROWEL = registerTrowel("copper_trowel", ToolMaterial.COPPER, COPPER_TOOL_DURABILITY);
+    public static final Supplier<TrowelItem> IRON_TROWEL = registerTrowel("iron_trowel", ToolMaterial.IRON, IRON_TOOL_DURABILITY);
     public static final Supplier<TrowelItem> GOLDEN_TROWEL = registerTrowel("golden_trowel", ToolMaterial.GOLD, GOLD_TOOL_DURABILITY);
     public static final Supplier<TrowelItem> DIAMOND_TROWEL = registerTrowel("diamond_trowel", ToolMaterial.DIAMOND, ToolMaterial.DIAMOND.durability());
     public static final Supplier<TrowelItem> NETHERITE_TROWEL = registerTrowel("netherite_trowel", ToolMaterial.NETHERITE, ToolMaterial.NETHERITE.durability());
 
     // Spatulas
-    public static final Supplier<SpatulaItem> COPPER_SPATULA = registerSpatula("copper_spatula", ToolMaterial.COPPER, ToolMaterial.COPPER.durability());
-    public static final Supplier<SpatulaItem> IRON_SPATULA = registerSpatula("iron_spatula", ToolMaterial.IRON, ToolMaterial.IRON.durability());
+    public static final Supplier<SpatulaItem> COPPER_SPATULA = registerSpatula("copper_spatula", ToolMaterial.COPPER, COPPER_TOOL_DURABILITY);
+    public static final Supplier<SpatulaItem> IRON_SPATULA = registerSpatula("iron_spatula", ToolMaterial.IRON, IRON_TOOL_DURABILITY);
     public static final Supplier<SpatulaItem> GOLDEN_SPATULA = registerSpatula("golden_spatula", ToolMaterial.GOLD, GOLD_TOOL_DURABILITY);
     public static final Supplier<SpatulaItem> DIAMOND_SPATULA = registerSpatula("diamond_spatula", ToolMaterial.DIAMOND, ToolMaterial.DIAMOND.durability());
     public static final Supplier<SpatulaItem> NETHERITE_SPATULA = registerSpatula("netherite_spatula", ToolMaterial.NETHERITE, ToolMaterial.NETHERITE.durability());
