@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -43,7 +44,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * area via Shift + Mouse Wheel.
  */
 public class GreeneryPouchItem extends Item {
-    public static final int MAX_CHARGES = 64;
+    public static final int MAX_CHARGES = GreeneryPouchData.MAX_CHARGES;
     private static final int ENCHANTMENT_VALUE = 15;
 
     private static final List<Block> SMALL_FLOWERS = List.of(
@@ -58,7 +59,7 @@ public class GreeneryPouchItem extends Item {
     );
 
     public GreeneryPouchItem(Properties properties) {
-        super(properties.durability(MAX_CHARGES).enchantable(ENCHANTMENT_VALUE));
+        super(properties.stacksTo(1).enchantable(ENCHANTMENT_VALUE));
     }
 
     public static GreeneryPouchData getData(ItemStack stack) {
@@ -66,14 +67,15 @@ public class GreeneryPouchItem extends Item {
     }
 
     public static int getRemainingCharges(ItemStack stack) {
-        return Math.max(0, MAX_CHARGES - stack.getDamageValue());
+        return getData(stack).charges();
     }
 
     public static void addCharges(ItemStack stack, int amount) {
         if (amount <= 0 || !(stack.getItem() instanceof GreeneryPouchItem)) {
             return;
         }
-        stack.setDamageValue(Math.max(0, stack.getDamageValue() - amount));
+        GreeneryPouchData data = getData(stack);
+        stack.set(ModDataComponents.GREENERY_POUCH_DATA.get(), data.withCharges(data.charges() + amount));
     }
 
     @Override
@@ -170,15 +172,19 @@ public class GreeneryPouchItem extends Item {
         return ItemStack.EMPTY;
     }
 
+    public static boolean shouldSuppressPlantDrops(Player player, BlockState brokenState) {
+        if (player == null || player.isSpectator()) {
+            return false;
+        }
+        return player.getMainHandItem().getItem() instanceof GreeneryPouchItem && isRechargePlant(brokenState);
+    }
+
     public static void handlePlantBroken(Level level, Player player, BlockState brokenState) {
-        if (level.isClientSide() || player.isSpectator()) {
+        if (level.isClientSide() || !shouldSuppressPlantDrops(player, brokenState)) {
             return;
         }
         ItemStack mainHand = player.getMainHandItem();
-        if (!(mainHand.getItem() instanceof GreeneryPouchItem) || !isRechargePlant(brokenState)) {
-            return;
-        }
-        if (mainHand.getDamageValue() <= 0) {
+        if (getRemainingCharges(mainHand) >= MAX_CHARGES) {
             return;
         }
 
@@ -529,12 +535,13 @@ public class GreeneryPouchItem extends Item {
         if (player.hasInfiniteMaterials()) {
             return true;
         }
-        if (getRemainingCharges(stack) <= 0) {
+        GreeneryPouchData data = getData(stack);
+        if (data.charges() <= 0) {
             return false;
         }
         int spent = EnchantmentHelper.processDurabilityChange(level, stack, 1);
         if (spent > 0) {
-            stack.setDamageValue(Math.min(MAX_CHARGES, stack.getDamageValue() + spent));
+            stack.set(ModDataComponents.GREENERY_POUCH_DATA.get(), data.withCharges(data.charges() - spent));
         }
         return true;
     }
@@ -617,6 +624,22 @@ public class GreeneryPouchItem extends Item {
                 0.3,
                 0.01
         );
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return getRemainingCharges(stack) < MAX_CHARGES;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return Mth.clamp(Math.round(13.0F * getRemainingCharges(stack) / (float) MAX_CHARGES), 0, 13);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        float ratio = Math.max(0.0F, getRemainingCharges(stack) / (float) MAX_CHARGES);
+        return Mth.hsvToRgb(ratio / 3.0F, 1.0F, 1.0F);
     }
 
     @Override

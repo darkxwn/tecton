@@ -12,9 +12,11 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.item.v1.EnchantmentEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +27,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 public class TectonFabric implements ModInitializer {
     @Override
@@ -77,6 +80,13 @@ public class TectonFabric implements ModInitializer {
 
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) ->
                 GreeneryPouchItem.handlePlantBroken(level, player, state));
+
+        EnchantmentEvents.ALLOW_ENCHANTING.register((enchantment, target, enchantingContext) -> {
+            if (target.getItem() instanceof GreeneryPouchItem && !enchantment.is(Enchantments.UNBREAKING)) {
+                return TriState.FALSE;
+            }
+            return TriState.DEFAULT;
+        });
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 clearTemporaryMarkers(handler.getPlayer()));

@@ -6,17 +6,24 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
+import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 
 /**
- * Persistent mode and radius stored on a {@code GreeneryPouchItem} stack.
+ * Persistent mode, radius, and charge state stored on a {@code GreeneryPouchItem} stack.
  */
-public record GreeneryPouchData(Mode mode, Radius radius) {
-    public static final GreeneryPouchData DEFAULT = new GreeneryPouchData(Mode.CREATE, Radius.SINGLE);
+public record GreeneryPouchData(Mode mode, Radius radius, int charges) {
+    public static final int MAX_CHARGES = 64;
+    public static final GreeneryPouchData DEFAULT = new GreeneryPouchData(Mode.CREATE, Radius.SINGLE, MAX_CHARGES);
+
+    public GreeneryPouchData {
+        charges = Mth.clamp(charges, 0, MAX_CHARGES);
+    }
 
     public static final Codec<GreeneryPouchData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Mode.CODEC.optionalFieldOf("mode", Mode.CREATE).forGetter(GreeneryPouchData::mode),
-            Radius.CODEC.optionalFieldOf("radius", Radius.SINGLE).forGetter(GreeneryPouchData::radius)
+            Radius.CODEC.optionalFieldOf("radius", Radius.SINGLE).forGetter(GreeneryPouchData::radius),
+            Codec.INT.optionalFieldOf("charges", MAX_CHARGES).forGetter(GreeneryPouchData::charges)
     ).apply(instance, GreeneryPouchData::new));
 
     public static final StreamCodec<ByteBuf, GreeneryPouchData> STREAM_CODEC = StreamCodec.composite(
@@ -24,15 +31,21 @@ public record GreeneryPouchData(Mode mode, Radius radius) {
             GreeneryPouchData::mode,
             Radius.STREAM_CODEC,
             GreeneryPouchData::radius,
+            ByteBufCodecs.VAR_INT,
+            GreeneryPouchData::charges,
             GreeneryPouchData::new
     );
 
     public GreeneryPouchData cycleMode() {
-        return new GreeneryPouchData(mode.next(), radius);
+        return new GreeneryPouchData(mode.next(), radius, charges);
     }
 
     public GreeneryPouchData toggleRadius() {
-        return new GreeneryPouchData(mode, radius.toggle());
+        return new GreeneryPouchData(mode, radius.toggle(), charges);
+    }
+
+    public GreeneryPouchData withCharges(int updatedCharges) {
+        return new GreeneryPouchData(mode, radius, updatedCharges);
     }
 
     public enum Mode implements StringRepresentable {

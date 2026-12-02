@@ -6,6 +6,11 @@
   "mixinextras": {
     "minVersion": "0.5.0"
   },
+  "mixins": [
+    "DoublePlantBlockMixin",
+    "ExperienceOrbMixin",
+    "ServerPlayerGameModeMixin"
+  ],
   "client": [
     "client.MouseHandlerMixin"
   ],

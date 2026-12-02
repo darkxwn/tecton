@@ -14,7 +14,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 /**
- * Recharges a damaged {@link GreeneryPouchItem} with bone meal (+16) or seeds (+8) while preserving
+ * Recharges a depleted {@link GreeneryPouchItem} with bone meal (+16) or seeds (+8) while preserving
  * all enchantments and stored mode/radius state.
  */
 public class GreeneryPouchRechargeRecipe extends CustomRecipe {
@@ -70,11 +70,15 @@ public class GreeneryPouchRechargeRecipe extends CustomRecipe {
             fuelCount++;
         }
 
-        if (pouch.isEmpty() || fuelCount == 0 || pouch.getDamageValue() <= 0) {
+        if (pouch.isEmpty() || fuelCount == 0) {
+            return null;
+        }
+        int missingCharges = GreeneryPouchItem.MAX_CHARGES - GreeneryPouchItem.getRemainingCharges(pouch);
+        if (missingCharges <= 0) {
             return null;
         }
         // Prevent wasting extra fuel items once the pouch is already full.
-        if (fuelCount > 1 && totalCharge - lastChargeAdded >= pouch.getDamageValue()) {
+        if (fuelCount > 1 && totalCharge - lastChargeAdded >= missingCharges) {
             return null;
         }
 
