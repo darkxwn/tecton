@@ -47,6 +47,7 @@
   "tooltip.tecton.greenery_pouch.charges": "Заряды: %s",
 
   "message.tecton.spatula.tier_too_low": "Недостаточный уровень шпателя для этого блока",
+  "message.tecton.spatula.container_not_empty": "Контейнер не пуст",
   "message.tecton.tape_measure.point_a": "Точка A: %s, %s, %s",
   "message.tecton.tape_measure.too_far": "Превышено ограничение в %s блоков",
   "message.tecton.tape_measure.cleared": "Точки сброшены",

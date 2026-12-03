@@ -109,7 +109,7 @@ public class WrenchItem extends Item {
             return InteractionResult.PASS;
         }
 
-        if (!Services.PLATFORM.canBreakBlock(serverLevel, serverPlayer, pos, state, null)) {
+        if (!Services.PLATFORM.canBreakBlock(serverLevel, serverPlayer, pos, state, serverLevel.getBlockEntity(pos))) {
             return InteractionResult.FAIL;
         }
 
@@ -143,6 +143,10 @@ public class WrenchItem extends Item {
                 ).withStyle(ChatFormatting.WHITE)
         );
         return InteractionResult.SUCCESS;
+    }
+
+    public static boolean shouldInterceptBlockUse(Level level, BlockPos pos, BlockState state) {
+        return isWrenchTarget(level, pos, state) && supportsAnyMode(state);
     }
 
     private static boolean isWrenchTarget(Level level, BlockPos pos, BlockState state) {

@@ -47,6 +47,7 @@
   "tooltip.tecton.greenery_pouch.charges": "Charges: %s",
 
   "message.tecton.spatula.tier_too_low": "Spatula tier is too low for this block",
+  "message.tecton.spatula.container_not_empty": "Container is not empty",
   "message.tecton.tape_measure.point_a": "Point A: %s, %s, %s",
   "message.tecton.tape_measure.too_far": "Exceeded max range of %s blocks",
   "message.tecton.tape_measure.cleared": "Points cleared",

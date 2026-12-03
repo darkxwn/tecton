@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -30,8 +31,10 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
@@ -124,12 +127,20 @@ public class SpatulaItem extends Item {
             return InteractionResult.PASS;
         }
 
-        if (!Services.PLATFORM.canBreakBlock(serverLevel, serverPlayer, pos, oldState, null)) {
+        BlockEntity oldBlockEntity = serverLevel.getBlockEntity(pos);
+        if (oldBlockEntity instanceof Container container && !container.isEmpty()) {
+            serverPlayer.sendOverlayMessage(
+                    Component.translatable("message.tecton.spatula.container_not_empty").withStyle(ChatFormatting.RED)
+            );
+            return InteractionResult.FAIL;
+        }
+
+        if (!Services.PLATFORM.canBreakBlock(serverLevel, serverPlayer, pos, oldState, oldBlockEntity)) {
             return InteractionResult.FAIL;
         }
 
         ItemStack virtualTool = createSilkTouchTool(serverLevel, material, oldState);
-        List<ItemStack> drops = Block.getDrops(oldState, serverLevel, pos, null, serverPlayer, virtualTool);
+        List<ItemStack> drops = Block.getDrops(oldState, serverLevel, pos, oldBlockEntity, serverPlayer, virtualTool);
 
         int updateFlags = oldState.hasProperty(BlockStateProperties.STAIRS_SHAPE)
                 && targetState.hasProperty(BlockStateProperties.STAIRS_SHAPE)
@@ -162,14 +173,30 @@ public class SpatulaItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    public static boolean shouldInterceptBlockUse(Level level, Player player, BlockPos pos, BlockState state) {
+        ItemStack offhand = player.getOffhandItem();
+        if (offhand.isEmpty() || !(offhand.getItem() instanceof BlockItem replacementItem)) {
+            return false;
+        }
+        return isSwappableTarget(level, pos, state, replacementItem.getBlock());
+    }
+
     private static boolean isSwappableTarget(Level level, BlockPos pos, BlockState state, Block replacementBlock) {
         if (state.isAir() || state.getBlock() instanceof LiquidBlock || state.getDestroySpeed(level, pos) < 0.0F) {
             return false;
         }
-        if (state.hasBlockEntity()
-                || state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+        if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
                 || state.getBlock() instanceof BedBlock) {
             return false;
+        }
+        if (state.hasBlockEntity()) {
+            if (state.hasProperty(BlockStateProperties.CHEST_TYPE)
+                    && state.getValue(BlockStateProperties.CHEST_TYPE) != ChestType.SINGLE) {
+                return false;
+            }
+            if (!(level.getBlockEntity(pos) instanceof Container)) {
+                return false;
+            }
         }
         return state.getBlock() != replacementBlock;
     }
