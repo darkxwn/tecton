@@ -9,7 +9,7 @@
 
 Survival-friendly building tools for Minecraft **26.3** (Fabric), structured with a MultiLoader (`common` + `fabric`) architecture.
 
-**Current version:** `v0.2.4`
+**Current version:** `v0.2.5`
 
 ## Tools
 

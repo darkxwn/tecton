@@ -45,6 +45,9 @@ public class WrenchItem extends Item {
     private static final int PRESERVE_SHAPE_FLAGS =
             Block.UPDATE_NEIGHBORS | Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final int SHAPE_ONLY_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+    private static final Direction[] ROTATE_DIRECTIONS = {
+            Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.UP, Direction.DOWN
+    };
 
     public WrenchItem(Properties properties) {
         super(properties.stacksTo(1));
@@ -204,7 +207,7 @@ public class WrenchItem extends Item {
         int flags = state.hasProperty(BlockStateProperties.STAIRS_SHAPE) ? PRESERVE_SHAPE_FLAGS : Block.UPDATE_ALL;
 
         if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
-            BlockState next = nextValidHorizontalFacing(level, pos, state, BlockStateProperties.HORIZONTAL_FACING);
+            BlockState next = findSurvivingDirection(level, pos, state, BlockStateProperties.HORIZONTAL_FACING);
             if (next != null) {
                 if (next.hasProperty(BlockStateProperties.SIDE_CHAIN_PART)) {
                     next = next.setValue(BlockStateProperties.SIDE_CHAIN_PART, SideChainPart.UNCONNECTED);
@@ -215,19 +218,12 @@ public class WrenchItem extends Item {
         }
 
         if (state.hasProperty(BlockStateProperties.FACING_HOPPER)) {
-            Direction current = state.getValue(BlockStateProperties.FACING_HOPPER);
-            Direction start = current.getAxis().isHorizontal() ? current : player.getDirection().getCounterClockWise();
-            BlockState next = findSurvivingDirection(level, pos, state, BlockStateProperties.FACING_HOPPER, start, true);
+            BlockState next = findSurvivingDirection(level, pos, state, BlockStateProperties.FACING_HOPPER);
             return next != null ? new TransformResult(next, flags) : null;
         }
 
         if (state.hasProperty(BlockStateProperties.FACING)) {
-            Direction current = state.getValue(BlockStateProperties.FACING);
-            Direction start = current.getAxis().isHorizontal() ? current : Direction.WEST;
-            BlockState next = findSurvivingDirection(level, pos, state, BlockStateProperties.FACING, start, true);
-            if (next == null) {
-                next = findSurvivingDirection(level, pos, state, BlockStateProperties.FACING, current, false);
-            }
+            BlockState next = findSurvivingDirection(level, pos, state, BlockStateProperties.FACING);
             return next != null ? new TransformResult(next, flags) : null;
         }
 
@@ -298,43 +294,24 @@ public class WrenchItem extends Item {
         return new TransformResult(state.setValue(BlockStateProperties.STAIRS_SHAPE, next), SHAPE_ONLY_FLAGS);
     }
 
-    private static BlockState nextValidHorizontalFacing(
+    private static BlockState findSurvivingDirection(
             Level level,
             BlockPos pos,
             BlockState state,
             EnumProperty<Direction> property
     ) {
         Direction current = state.getValue(property);
-        return findSurvivingDirection(level, pos, state, property, current, true);
-    }
-
-    private static BlockState findSurvivingDirection(
-            Level level,
-            BlockPos pos,
-            BlockState state,
-            EnumProperty<Direction> property,
-            Direction start,
-            boolean horizontalOnly
-    ) {
-        if (horizontalOnly) {
-            Direction candidateDir = start;
-            for (int i = 0; i < 4; i++) {
-                candidateDir = candidateDir.getClockWise();
-                if (property.getPossibleValues().contains(candidateDir) && candidateDir != state.getValue(property)) {
-                    BlockState candidate = state.setValue(property, candidateDir);
-                    if (candidate.canSurvive(level, pos)) {
-                        return candidate;
-                    }
-                }
+        int startIndex = 0;
+        for (int i = 0; i < ROTATE_DIRECTIONS.length; i++) {
+            if (ROTATE_DIRECTIONS[i] == current) {
+                startIndex = i;
+                break;
             }
-            return null;
         }
 
-        Direction[] values = Direction.values();
-        int startIndex = start.ordinal();
-        for (int offset = 1; offset < values.length; offset++) {
-            Direction candidateDir = values[(startIndex + offset) % values.length];
-            if (property.getPossibleValues().contains(candidateDir)) {
+        for (int offset = 1; offset < ROTATE_DIRECTIONS.length; offset++) {
+            Direction candidateDir = ROTATE_DIRECTIONS[(startIndex + offset) % ROTATE_DIRECTIONS.length];
+            if (candidateDir != current && property.getPossibleValues().contains(candidateDir)) {
                 BlockState candidate = state.setValue(property, candidateDir);
                 if (candidate.canSurvive(level, pos)) {
                     return candidate;
